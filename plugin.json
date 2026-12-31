@@ -1,0 +1,63 @@
+{
+  "api": 1,
+  "minMardo": "1.2.8",
+  "id": "mardo.terminus-runner",
+  "name": "Terminus Runner",
+  "version": "0.9.0",
+  "description": "Review fenced shell and Python scripts from margin badges and stream live stdout/stderr in an interactive terminal panel.",
+  "main": "main.js",
+  "scope": "editor",
+  "documents": [
+    "*.md",
+    "*.markdown"
+  ],
+  "permissions": [
+    "edit",
+    "exec:sh",
+    "exec:bash",
+    "exec:zsh",
+    "exec:python3"
+  ],
+  "commands": [
+    {
+      "id": "toggle-terminal",
+      "title": "Toggle Terminal Panel",
+      "key": "cmd-alt-j"
+    },
+    {
+      "id": "run-code-block",
+      "title": "Run Fenced Code Block at Cursor",
+      "key": "cmd-alt-r"
+    },
+    {"id": "list-cells", "title": "Choose a Runnable Cell to Review"},
+    {"id": "inspect-cell", "title": "Inspect Cell Without Running"},
+    {"id": "insert-output", "title": "Insert Last Cell Result Below Its Fence"},
+    {
+      "id": "kill-process",
+      "title": "Stop Running Command"
+    }
+  ],
+  "settings": [
+    {"id": "allowedPrograms", "type": "text", "title": "Allowed interpreters (comma separated)", "default": "sh,bash,zsh,python3"},
+    {"id": "allowedCommands", "type": "text", "title": "Exact commands by interpreter (JSON, blank for unrestricted)", "default": ""},
+    {"id": "allowedEnvironment", "type": "text", "title": "Allowed cell environment keys (comma separated)", "default": ""},
+    {
+      "id": "timeoutSeconds",
+      "type": "number",
+      "title": "Stop commands after this many seconds (1–300)",
+      "default": 30
+    },
+    {
+      "id": "maxOutputChars",
+      "type": "number",
+      "title": "Output limit in UTF-16 units (1–65,536)",
+      "default": 65536
+    },
+    {
+      "id": "maxOutputBytes",
+      "type": "number",
+      "title": "Additional UTF-8 output limit in bytes (0 for none)",
+      "default": 0
+    }
+  ]
+}
